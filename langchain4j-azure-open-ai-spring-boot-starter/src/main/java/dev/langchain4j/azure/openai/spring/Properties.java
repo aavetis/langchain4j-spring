@@ -13,6 +13,12 @@ public record Properties(
     ChatModelProperties streamingChatModel,
 
     @NestedConfigurationProperty
+    ResponsesChatModelProperties responsesChatModel,
+
+    @NestedConfigurationProperty
+    ResponsesChatModelProperties responsesStreamingChatModel,
+
+    @NestedConfigurationProperty
     EmbeddingModelProperties embeddingModel,
 
     @NestedConfigurationProperty

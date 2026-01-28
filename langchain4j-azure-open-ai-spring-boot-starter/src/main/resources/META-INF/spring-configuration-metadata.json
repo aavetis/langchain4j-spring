@@ -1,0 +1,148 @@
+{
+  "properties": [
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.endpoint",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.service-version",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.api-key",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.deployment-name",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.max-tokens",
+      "type": "java.lang.Integer"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.temperature",
+      "type": "java.lang.Double"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.top-p",
+      "type": "java.lang.Double"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.user",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.strict-json-schema",
+      "type": "java.lang.Boolean"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.timeout",
+      "type": "java.lang.Integer"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.max-retries",
+      "type": "java.lang.Integer"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.log-requests-and-responses",
+      "type": "java.lang.Boolean"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.user-agent-suffix",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.custom-headers",
+      "type": "java.util.Map"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.non-azure-api-key",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.supported-capabilities",
+      "type": "java.util.Set"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.reasoning-effort",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-chat-model.reasoning-summary",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.endpoint",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.service-version",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.api-key",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.deployment-name",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.max-tokens",
+      "type": "java.lang.Integer"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.temperature",
+      "type": "java.lang.Double"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.top-p",
+      "type": "java.lang.Double"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.user",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.strict-json-schema",
+      "type": "java.lang.Boolean"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.timeout",
+      "type": "java.lang.Integer"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.max-retries",
+      "type": "java.lang.Integer"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.log-requests-and-responses",
+      "type": "java.lang.Boolean"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.user-agent-suffix",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.custom-headers",
+      "type": "java.util.Map"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.non-azure-api-key",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.supported-capabilities",
+      "type": "java.util.Set"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.reasoning-effort",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "langchain4j.azure-open-ai.responses-streaming-chat-model.reasoning-summary",
+      "type": "java.lang.String"
+    }
+  ]
+}

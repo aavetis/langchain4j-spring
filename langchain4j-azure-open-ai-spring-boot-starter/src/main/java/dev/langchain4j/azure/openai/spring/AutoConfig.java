@@ -1,5 +1,6 @@
 package dev.langchain4j.azure.openai.spring;
 
+import com.azure.ai.openai.responses.models.ResponsesReasoningConfigurationEffort;
 import com.azure.core.http.ProxyOptions;
 import com.azure.core.util.Configuration;
 import dev.langchain4j.model.azure.*;
@@ -104,6 +105,105 @@ public class AutoConfig {
                 .supportedCapabilities(chatModelProperties.supportedCapabilities());
         if (chatModelProperties.nonAzureApiKey() != null) {
             builder.nonAzureApiKey(chatModelProperties.nonAzureApiKey());
+        }
+        return builder.build();
+    }
+
+    @Bean
+    @ConditionalOnProperty(Properties.PREFIX + ".responses-chat-model.api-key")
+    AzureOpenAiResponsesChatModel responsesChatModelByApiKey(Properties properties,
+                                                             ObjectProvider<ChatModelListener> listeners) {
+        return responsesChatModel(properties, listeners);
+    }
+
+    @Bean
+    @ConditionalOnProperty(Properties.PREFIX + ".responses-chat-model.non-azure-api-key")
+    AzureOpenAiResponsesChatModel responsesChatModelByNonAzureApiKey(Properties properties,
+                                                                     ObjectProvider<ChatModelListener> listeners) {
+        return responsesChatModel(properties, listeners);
+    }
+
+    AzureOpenAiResponsesChatModel responsesChatModel(Properties properties, ObjectProvider<ChatModelListener> listeners) {
+        ResponsesChatModelProperties responsesProperties = properties.responsesChatModel();
+        AzureOpenAiResponsesChatModel.Builder builder = AzureOpenAiResponsesChatModel.builder()
+                .endpoint(responsesProperties.endpoint())
+                .serviceVersion(responsesProperties.serviceVersion())
+                .apiKey(responsesProperties.apiKey())
+                .deploymentName(responsesProperties.deploymentName())
+                .maxTokens(responsesProperties.maxTokens())
+                .temperature(responsesProperties.temperature())
+                .topP(responsesProperties.topP())
+                .user(responsesProperties.user())
+                .strictJsonSchema(responsesProperties.strictJsonSchema())
+                .timeout(Duration.ofSeconds(responsesProperties.timeout() == null ? 0 : responsesProperties.timeout()))
+                .maxRetries(responsesProperties.maxRetries())
+                .proxyOptions(ProxyOptions.fromConfiguration(Configuration.getGlobalConfiguration()))
+                .logRequestsAndResponses(responsesProperties.logRequestsAndResponses() != null
+                        && responsesProperties.logRequestsAndResponses())
+                .userAgentSuffix(responsesProperties.userAgentSuffix())
+                .listeners(listeners.orderedStream().toList())
+                .customHeaders(responsesProperties.customHeaders())
+                .supportedCapabilities(responsesProperties.supportedCapabilities());
+
+        if (responsesProperties.reasoningEffort() != null) {
+            builder.reasoningEffort(ResponsesReasoningConfigurationEffort.fromString(
+                    responsesProperties.reasoningEffort()));
+        }
+        if (responsesProperties.reasoningSummary() != null) {
+            builder.reasoningSummary(responsesProperties.reasoningSummary());
+        }
+        if (responsesProperties.nonAzureApiKey() != null) {
+            builder.nonAzureApiKey(responsesProperties.nonAzureApiKey());
+        }
+        return builder.build();
+    }
+
+    @Bean
+    @ConditionalOnProperty(Properties.PREFIX + ".responses-streaming-chat-model.api-key")
+    AzureOpenAiResponsesStreamingChatModel responsesStreamingChatModelByApiKey(Properties properties,
+                                                                               ObjectProvider<ChatModelListener> listeners) {
+        return responsesStreamingChatModel(properties, listeners);
+    }
+
+    @Bean
+    @ConditionalOnProperty(Properties.PREFIX + ".responses-streaming-chat-model.non-azure-api-key")
+    AzureOpenAiResponsesStreamingChatModel responsesStreamingChatModelByNonAzureApiKey(Properties properties,
+                                                                                        ObjectProvider<ChatModelListener> listeners) {
+        return responsesStreamingChatModel(properties, listeners);
+    }
+
+    AzureOpenAiResponsesStreamingChatModel responsesStreamingChatModel(Properties properties,
+                                                                       ObjectProvider<ChatModelListener> listeners) {
+        ResponsesChatModelProperties responsesProperties = properties.responsesStreamingChatModel();
+        AzureOpenAiResponsesStreamingChatModel.Builder builder = AzureOpenAiResponsesStreamingChatModel.builder()
+                .endpoint(responsesProperties.endpoint())
+                .serviceVersion(responsesProperties.serviceVersion())
+                .apiKey(responsesProperties.apiKey())
+                .deploymentName(responsesProperties.deploymentName())
+                .maxTokens(responsesProperties.maxTokens())
+                .temperature(responsesProperties.temperature())
+                .topP(responsesProperties.topP())
+                .user(responsesProperties.user())
+                .strictJsonSchema(responsesProperties.strictJsonSchema())
+                .timeout(Duration.ofSeconds(responsesProperties.timeout() == null ? 0 : responsesProperties.timeout()))
+                .maxRetries(responsesProperties.maxRetries())
+                .proxyOptions(ProxyOptions.fromConfiguration(Configuration.getGlobalConfiguration()))
+                .logRequestsAndResponses(responsesProperties.logRequestsAndResponses() != null
+                        && responsesProperties.logRequestsAndResponses())
+                .userAgentSuffix(responsesProperties.userAgentSuffix())
+                .listeners(listeners.orderedStream().toList())
+                .customHeaders(responsesProperties.customHeaders())
+                .supportedCapabilities(responsesProperties.supportedCapabilities());
+
+        if (responsesProperties.reasoningEffort() != null) {
+            builder.reasoningEffort(ResponsesReasoningConfigurationEffort.fromString(
+                    responsesProperties.reasoningEffort()));
+        }
+        if (responsesProperties.reasoningSummary() != null) {
+            builder.reasoningSummary(responsesProperties.reasoningSummary());
+        }
+        if (responsesProperties.nonAzureApiKey() != null) {
+            builder.nonAzureApiKey(responsesProperties.nonAzureApiKey());
         }
         return builder.build();
     }
